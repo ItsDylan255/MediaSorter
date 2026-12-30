@@ -105,6 +105,11 @@ Zielordner/
 
 * Das Programm verschiebt **die Originaldateien** in die Zielordner
 * Backup empfohlen, bevor große Archive sortiert werden
-* Metadaten werden für das Datum verwendet (EXIF für Bilder, MediaInfo für Videos)
-* Falls keine Metadaten vorhanden → Dateisystem-Datum (`Last Modified`) verwendet
+* Das Datum kommt aus der ersten Quelle, die eines liefert:
+  1. Metadaten (EXIF für Bilder, MediaInfo für Videos)
+  2. JSON-Datei aus einem Google-Takeout-Export (muss im selben Ordner liegen, wird mitverschoben)
+  3. Datum im Dateinamen, z. B. `IMG-20230704-WA0001.jpg`
+  4. Änderungsdatum der Datei – unzuverlässig, wird in der Zusammenfassung gezählt
+* Dateien, die sich nicht verschieben lassen, bleiben im Quellordner und werden am Ende gemeldet
+* Ein Zielordner innerhalb des Quellordners wird nicht mitsortiert
 
